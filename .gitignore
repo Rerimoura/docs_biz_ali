@@ -1,0 +1,15 @@
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.venv/
+
+# Só no computador
+CLAUDE.md
+.claude/
+
+# Arquivos que não devem ir para o GitHub
+*.pbix
+*.zip
+~$*
+desktop.ini
+Thumbs.db
