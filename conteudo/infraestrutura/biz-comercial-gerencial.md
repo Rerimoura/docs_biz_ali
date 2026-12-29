@@ -54,6 +54,32 @@ As pastas ficam em Arquivos auxiliares, salvo quando indicado. Para saber quem a
 
 > As duas origens no OneDrive do notebook só atualizam com o notebook ligado e o OneDrive sincronizado.
 
+### Como as tabelas se ligam
+
+A tabela **Vendas Contabil** fica no centro. Clientes, mercadorias e vendedores se ligam a ela pelo código.
+
+
+![Vendas Contabil com Mercadorias, Clientes e Vendedores](../imagens/relacoes-geral.png)
+
+| Tabela | Coluna | Liga com | Coluna |
+| --- | --- | --- | --- |
+| Vendas Contabil | cliente | Clientes | cliente |
+| Vendas Contabil | mercadoria | Mercadorias | mercadoria |
+| Vendas Contabil | Vendedor final | Vendedores | vendedor |
+| Estoque_dia | mercadoria | Mercadorias | mercadoria |
+
+
+![Vendas Contabil e Clientes](../imagens/relacoes-clientes.png)
+
+
+![Estoque_dia, Mercadorias e Vendas Contabil](../imagens/relacoes-mercadorias.png)
+
+
+![Estoque_dia e Mercadorias](../imagens/relacoes-estoque.png)
+
+
+![Vendas Contabil e Vendedores](../imagens/relacoes-vendedores.png)
+
 ### Medidas principais
 
 | Medida | O que calcula |
@@ -96,6 +122,7 @@ Estes pontos têm o ano ou o período escrito no relatório e não mudam sozinho
 | Medida DataRef | 31/12/2026 | As medidas de "Ano Atual" continuam mostrando 2026 |
 | Consulta Estoque 2026 | Pasta Estoque 2026 | Os preços de 2027 não entram no histórico |
 | Top Varejistas | Arquivo de julho a dezembro de 2026 | A lista de clientes fica no semestre anterior |
+| Página inicial | Título "Dashboard Comercial 2026" | O título continua com 2026. Ele faz parte do plano de fundo; a troca está explicada na página **Figma** |
 | Filtros de algumas páginas | Anos 2024, 2025 e 2026 | Essas páginas não mostram 2027 |
 
 Se em janeiro um comparativo entre anos parecer errado, avise o time de dados e diga em qual página ele está.

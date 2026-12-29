@@ -15,18 +15,28 @@ RAIZ = Path(__file__).resolve().parent.parent
 ok = True
 
 PUBLICADAS = {
-    "ferias": {
-        "Máquinas virtuais": "maquinas-virtuais",
-        "Scripts: salvar_anexos, imprimir e rodar_tudo": "scripts-salvar-anexos-imprimir-e-rodar-tudo",
-    },
     "infraestrutura": {
+        "Fluxos e acessos": "fluxos-e-acessos",
         "Power BI e gateway": "power-bi-e-gateway",
+        "Power BI: passo a passo": "power-bi-passo-a-passo",
+        "Power Automate": "power-automate",
+        "Figma": "figma",
+        "Programas necessários": "programas-necessarios",
         "Tarefas agendadas": "tarefas-agendadas",
         "Arquivos auxiliares": "arquivos-auxiliares",
         "BIZ Comercial Gerencial": "biz-comercial-gerencial",
         "Aliança Comercial": "alianca-comercial",
+        "Resultado grupo - NFs (Mongo)": "resultado-grupo-nfs-mongo",
     },
     "estudos": {"Sites para estudar Power BI": "sites-para-estudar-power-bi"},
+    "usuarios-e-licencas": {
+        "Licenças e auditoria de acessos": "licencas-e-auditoria-de-acessos",
+        "Lista de usuários": "lista-de-usuarios",
+    },
+    "ferias-rerisson": {
+        "Máquinas virtuais": "maquinas-virtuais",
+        "Scripts: salvar_anexos, imprimir e rodar_tudo": "scripts-salvar-anexos-imprimir-e-rodar-tudo",
+    },
 }
 
 MENU_TESTE = """
@@ -88,7 +98,7 @@ at = novo()
 check("carrega sem exceção", not at.exception, [e.value for e in at.exception])
 check("título da home", "Bem-vinda" in [t.value for t in at.title])
 menu = at.radio(key="r_secao").options
-check("menu publicado", menu == ["🏠 Início", "🌴 Férias", "🗺️ Infraestrutura", "📖 Estudos"], menu)
+check("menu publicado", menu == ["🏠 Início", "🗺️ Infraestrutura", "📖 Estudos", "👥 Usuários e licenças", "🌴 Férias Rerisson"], menu)
 for secao, paginas in PUBLICADAS.items():
     at.radio(key="r_secao").set_value(secao).run()
     opcoes = at.radio(key="r_item").options

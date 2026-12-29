@@ -7,7 +7,19 @@ Durante as férias do Rerisson, confira se três máquinas virtuais estão rodan
 3. Se alguma estiver desligada, selecione a máquina e clique em **Iniciar**.
 4. Se a airflow foi reiniciada, siga o passo a passo abaixo.
 
+No VirtualBox, a máquina parada aparece como **Desligada**, como na imagem. Ligada, ela aparece como **Executando**.
+
+![Máquinas lubu e Airflow desligadas, no VirtualBox](../imagens/virtualbox-maquinas.png)
+
+| Máquina | O que roda | O que para se ela estiver desligada |
+| --- | --- | --- |
+| lubu | Painel da Colgate com link externo e envio por e-mail | O link do painel e os e-mails |
+| airflow | Carga das notas fiscais (Mongo), às 06:00 | O relatório Resultado grupo - NFs fica com dados antigos |
+| windows10 | Scripts em Python que extraem relatórios do sistema | Os arquivos auxiliares ficam desatualizados |
+
 Confira uma vez por dia, no começo da manhã. O acesso fica no cofre da empresa.
+
+> A carga das notas fiscais (Mongo) roda na **airflow**, todos os dias às 06:00. Se a máquina ou o Docker estiverem parados nesse horário, o relatório **Resultado grupo - NFs** atualiza às 07:30 com dados antigos, sem mostrar erro. Nesse caso, suba o Airflow e siga "Rodar a carga de novo no Airflow", na página **Resultado grupo - NFs (Mongo)**.
 
 ### Subir o Airflow depois de reiniciar
 

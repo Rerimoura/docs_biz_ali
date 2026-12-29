@@ -2,16 +2,17 @@ Esta é a central com os manuais e rotinas da área de dados. Tudo fica num luga
 
 ### Como navegar
 
-- **Menu:** escolha a seção (Férias, Infraestrutura, Estudos).
+- **Menu:** escolha a seção (Infraestrutura, Estudos, Usuários e licenças, Férias Rerisson).
 - **Páginas:** logo abaixo do menu aparecem as páginas daquela seção.
 - **Busca:** a caixa no topo procura em todas as páginas, sem diferenciar maiúsculas e acentos.
 - **Anterior e próximo:** os botões no fim de cada página seguem a ordem do menu.
 
 ### Por onde começar
 
-1. Férias: as máquinas para conferir e os scripts para iniciar durante as férias do Rerisson.
-2. Infraestrutura: como o Power BI é atualizado, o que fazer quando falha e quais tarefas rodam sozinhas.
-3. Estudos: páginas oficiais para aprender Power BI.
+1. Infraestrutura: como o Power BI é atualizado, o que fazer quando falha e quais tarefas rodam sozinhas.
+2. Estudos: páginas oficiais para aprender Power BI.
+3. Usuários e licenças: quem usa o Power BI, com qual licença, e como conferir os acessos.
+4. Férias Rerisson: as máquinas para conferir e os scripts para iniciar durante as férias.
 
 ### Quando algo não estiver aqui
 

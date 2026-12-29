@@ -26,9 +26,9 @@ As tarefas abaixo rodam sozinhas pelo Agendador de Tarefas do Windows, no notebo
 | Atualizar_estoque_completo | A confirmar | 08:00 |
 | Atualizar_estoque_simplificado | A confirmar | 08:10 |
 | Atualizar_estoque_compradores | A confirmar | 08:20 |
-| ETL PEDCAB | Copia os pedidos novos ou alterados do Oracle para o PostgreSQL | 00:00, 06:00, 12:00 e 18:00 |
-| Atualizar_Postgree_Comp | Envia ao banco na nuvem só as vendas novas | 02:00 |
-| Atualizar_Postgree_Full | Recria as tabelas no banco na nuvem (carga completa) | 02:00 |
+| ETL PEDCAB | Copia do Oracle para o PostgreSQL os pedidos novos ou alterados, com os prazos originais usados no investimento diário | 00:00, 06:00, 12:00 e 18:00 |
+| Atualizar_Postgree_Comp | Envia ao Neon, o banco na nuvem dos apps Streamlit, só as vendas novas | 02:00 |
+| Atualizar_Postgree_Full | Recria as tabelas no Neon (carga completa) | 02:00 |
 | Atualizar_produtividade e Atualizar_produtividade2 | Atualiza as planilhas de pedidos e equipe do projeto de produtividade | 04:57 e 17:57 |
 
 **Relatórios por fornecedor**

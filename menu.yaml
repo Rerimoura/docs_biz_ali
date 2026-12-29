@@ -22,34 +22,42 @@ secoes:
         arquivo: inicio.md
         atualizado: "27/12/2026"
 
-  - nome: Férias
-    icone: 🌴
-    itens:
-      - titulo: Máquinas virtuais
-        arquivo: ferias/maquinas-virtuais.md
-        atualizado: "28/12/2026"
-      - titulo: "Scripts: salvar_anexos, imprimir e rodar_tudo"
-        arquivo: ferias/scripts-notebook.md
-        atualizado: "28/12/2026"
-
   - nome: Infraestrutura
     icone: 🗺️
     itens:
+      - titulo: Fluxos e acessos
+        arquivo: infraestrutura/fluxos-e-acessos.md
+        atualizado: "29/12/2026"
       - titulo: Power BI e gateway
         arquivo: infraestrutura/power-bi.md
-        atualizado: "28/12/2026"
+        atualizado: "29/12/2026"
+      - titulo: "Power BI: passo a passo"
+        arquivo: infraestrutura/power-bi-passo-a-passo.md
+        atualizado: "29/12/2026"
+      - titulo: Power Automate
+        arquivo: infraestrutura/power-automate.md
+        atualizado: "29/12/2026"
+      - titulo: Figma
+        arquivo: infraestrutura/figma.md
+        atualizado: "29/12/2026"
+      - titulo: Programas necessários
+        arquivo: infraestrutura/programas-necessarios.md
+        atualizado: "29/12/2026"
       - titulo: Tarefas agendadas
         arquivo: infraestrutura/tarefas-agendadas.md
-        atualizado: "28/12/2026"
+        atualizado: "29/12/2026"
       - titulo: Arquivos auxiliares
         arquivo: infraestrutura/arquivos-auxiliares.md
-        atualizado: "28/12/2026"
+        atualizado: "29/12/2026"
       - titulo: BIZ Comercial Gerencial
         arquivo: infraestrutura/biz-comercial-gerencial.md
-        atualizado: "28/12/2026"
+        atualizado: "29/12/2026"
       - titulo: Aliança Comercial
         arquivo: infraestrutura/alianca-comercial.md
         atualizado: "28/12/2026"
+      - titulo: Resultado grupo - NFs (Mongo)
+        arquivo: infraestrutura/resultado-grupo-nfs.md
+        atualizado: "29/12/2026"
 
   - nome: Estudos
     icone: 📖
@@ -57,3 +65,23 @@ secoes:
       - titulo: Sites para estudar Power BI
         arquivo: estudos/power-bi.md
         atualizado: "27/12/2026"
+
+  - nome: Usuários e licenças
+    icone: 👥
+    itens:
+      - titulo: Licenças e auditoria de acessos
+        arquivo: usuarios/licencas-e-auditoria.md
+        atualizado: "29/12/2026"
+      - titulo: Lista de usuários
+        arquivo: usuarios/lista-de-usuarios.md
+        atualizado: "29/12/2026"
+
+  - nome: Férias Rerisson
+    icone: 🌴
+    itens:
+      - titulo: Máquinas virtuais
+        arquivo: ferias/maquinas-virtuais.md
+        atualizado: "29/12/2026"
+      - titulo: "Scripts: salvar_anexos, imprimir e rodar_tudo"
+        arquivo: ferias/scripts-notebook.md
+        atualizado: "28/12/2026"

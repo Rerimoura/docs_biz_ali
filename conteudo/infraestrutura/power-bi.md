@@ -9,7 +9,7 @@ O gateway liga o Power BI na nuvem a essas fontes, que ficam na rede interna. Ta
 
 ### Onde roda e quem é o responsável
 
-As atualizações rodam no gateway pessoal instalado no notebook do Rerisson. Para funcionarem, o notebook precisa estar ligado, sem suspender e conectado à rede interna.
+As atualizações rodam no gateway pessoal instalado no notebook do Rerisson. Para funcionarem, o notebook precisa estar ligado, com o usuário conectado ao Windows, sem suspender, na rede interna e com a unidade Y: mapeada. O gateway fica vinculado à conta que publica os relatórios.
 
 Responsável pelo gateway e pelo Power BI: a confirmar.
 
@@ -80,7 +80,8 @@ O histórico de atualização no Power BI não mostra falhas.
 | O que aparece no erro | O que significa | O que fazer |
 | --- | --- | --- |
 | `A coluna '...' da tabela não foi encontrada` | Arquivo salvo errado ou com layout diferente | Baixar e salvar o arquivo de novo, conferir o cabeçalho e atualizar |
-| O mesmo erro, com a coluna `Order ID` | No BIZ Comercial Gerencial, essa coluna vem do arquivo Conta corrente Sites.txt | Conferir a tarefa Atualizador_conta_corrente_sites e o cabeçalho do arquivo; depois atualizar |
+| O mesmo erro, com a coluna `Order ID` | O arquivo Conta corrente Sites.txt está no formato incorreto | Seguir o passo a passo "Erro da coluna Order ID", abaixo |
+| `A atualização agendada foi desabilitada` | Algum arquivo está sem a fonte de dados conectada | Seguir o passo a passo "Atualização agendada desabilitada", abaixo |
 | `Gateway_Offline` ou `GatewayUnreachable` | Gateway fora do ar | Conferir se o notebook está ligado, na rede e com o gateway aberto; depois atualizar |
 | `Out of memory` ou `ficou sem memória` | Faltou memória na atualização | Esperar as outras atualizações terminarem e atualizar de novo |
 | `SpooledOperationMissing` ou `AsyncOperationExpired` | Provável interrupção ou demora no gateway | Conferir o gateway e atualizar de novo |
@@ -89,3 +90,42 @@ O histórico de atualização no Power BI não mostra falhas.
 | `analisar a entrada fornecida como um valor Date` | Texto numa coluna de data | Corrigir a data na planilha e atualizar |
 
 Se o erro for de arquivo, corrija o arquivo antes de atualizar de novo. Só repetir a atualização não resolve.
+
+### Erro da coluna Order ID
+
+A mensagem completa é `A coluna 'Order ID' da tabela não foi encontrada`, com o código `DM_GWPipeline_Gateway_MashupDataAccessError`. Ela indica que o arquivo **Conta corrente Sites.txt** está no formato incorreto. Ele fica em Y: > Arquivos BI > Comercial - Biz > Arquivos auxiliares > Conta corrente + descontos.
+
+1. Abra o arquivo e olhe a primeira linha. Ela deve ter estas colunas, separadas por ponto e vírgula: Fornecedor, Descricao, Data, Obs, Order ID, Valor, Comprador e Saldo.
+2. Se estiver diferente, rode de novo, uma vez, a tarefa **Atualizador_conta_corrente_sites** na windows10 e confira o arquivo outra vez.
+3. Se continuar errado, gere o arquivo no sistema, em **Compras > Consultas > C/C fornecedores**, com a opção **e-commerce**.
+4. Salve no lugar do atual, com o mesmo nome e na mesma pasta.
+5. Atualize o relatório no Power BI e veja no histórico se terminou sem erro.
+
+Se o erro voltar, acione o time de dados.
+
+### Atualização agendada desabilitada
+
+O Power BI mostra "Algo não deu certo" e avisa que a atualização agendada foi desabilitada.
+
+![Aviso de atualização agendada desabilitada](../imagens/atualizacao-desabilitada-1.png)
+
+1. No Power BI, passe o mouse no modelo semântico do relatório e clique em **Agendar atualização**.
+
+![Botão Agendar atualização, ao lado do nome do modelo](../imagens/atualizacao-desabilitada-2.png)
+
+2. Abra **Credenciais da fonte de dados** e procure o arquivo com o sinal de alerta.
+
+![Credenciais da fonte de dados, nas configurações do modelo](../imagens/atualizacao-desabilitada-3.png)
+
+
+![Sinal de alerta no arquivo sem conexão](../imagens/atualizacao-desabilitada-4.png)
+
+3. Clique em **Editar credenciais** nesse arquivo.
+4. Mantenha o método **Windows sem representação**, escolha o nível de privacidade **Public** e confirme.
+
+![Método de autenticação e nível de privacidade](../imagens/atualizacao-desabilitada-5.png)
+
+5. Em **Atualizar**, confira se o agendamento está ativado e clique em **Aplicar**.
+6. Atualize o relatório e veja o histórico.
+
+> Se a senha de uma conta usada pelo gateway mudar, a credencial também precisa ser atualizada nessa tela. O acesso fica no cofre da empresa.
