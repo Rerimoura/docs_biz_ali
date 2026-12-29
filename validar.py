@@ -24,7 +24,13 @@ for secao in cfg["secoes"]:
         erros.append(f"Seção repetida: {secao['nome']}")
     secoes.add(ss)
     itens = set()
+    grupos = [g["nome"] for g in secao.get("grupos", [])]
+    for g in grupos:
+        if g not in [i.get("grupo") for i in secao["itens"]]:
+            avisos.append(f"Grupo sem páginas em {secao['nome']}: {g}")
     for item in secao["itens"]:
+        if (grupos or item.get("grupo")) and item.get("grupo") not in grupos:
+            erros.append(f"Item sem grupo válido em {secao['nome']}: {item['titulo']}")
         si = slug(item["titulo"])
         if si in itens:
             erros.append(f"Item repetido em {secao['nome']}: {item['titulo']}")

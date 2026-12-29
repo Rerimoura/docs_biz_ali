@@ -32,7 +32,6 @@ O formulário só gera e-mail automático se o fluxo estiver ligado.
 | 7 Retirar cliente da base | tiny.cc/retirar-clientes-base | Retirada de clientes v2 | Ligado | 844 |
 | 8 Atualizar cadastro | tiny.cc/atualizacao-cadastro-cl | Alteração de Dados clientes v2 | Ligado | 426 |
 | 10.2 Aumento de limite Reppos | tiny.cc/limite_reppos | Aumento limite Reppos | Ligado | 129 |
-| 11 Clientes fora de rota | tiny.cc/liberar-fora-rota | Liberar clientes fora de Rota v2 | Ligado | 98 |
 | 13 Segunda via de boleto | tiny.cc/segunda-via-boletos | Segunda via boleto BIZ v2 | Ligado | 718 |
 | 14 Segunda via de XML | tiny.cc/segunda-via-xml | Segunda via XML BIZ v2 | Ligado | 153 |
 | 15 Segunda via de nota fiscal | tiny.cc/segunda-via-boletos-n-reg | Segunda via NF BIZ v2 | Ligado | 199 |
@@ -45,6 +44,7 @@ Estes pedidos são feitos por conversa e não passam pelo Power Automate.
 | Botão | Link curto | Quem atende |
 | --- | --- | --- |
 | 10.3 Aumento de limite Loja Mondelez | tiny.cc/limite_loja_mondelez | Administrativo Mondelez |
+| 11 Clientes fora de rota | tiny.cc/liberar-fora-rota | Administrativo |
 | 24 Material de merchandising Energizer | tiny.cc/solicita-material-rayovac | Coordenador de merchandising |
 
 Se o número de quem atende mudar, troque o destino do link curto, como explicado em "Como trocar o destino de um botão".

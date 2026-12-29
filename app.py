@@ -14,6 +14,7 @@ import yaml
 BASE = Path(__file__).parent
 CONTEUDO = BASE / "conteudo"
 ARQUIVOS = BASE / "arquivos"
+PAINEL = "todas-as-paginas"  # endereço da página de cartões das seções com grupos
 IMG = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 
 
@@ -47,11 +48,21 @@ def mostrar_rascunhos() -> bool:
     return st.query_params.get("rascunho") == "1"
 
 
+def rotulo(x: dict) -> str:
+    """Ícone (se houver) e nome de uma seção, grupo ou item."""
+    return f"{x.get('icone', '')} {x.get('titulo') or x.get('nome')}".strip()
+
+
 def secoes_visiveis() -> list[dict]:
-    """Seções com os itens visíveis. Itens com `rascunho: true` só aparecem com ?rascunho=1."""
+    """Seções com os itens visíveis. Itens com `rascunho: true` só aparecem com ?rascunho=1.
+
+    Seção com `grupos` ganha um primeiro item, o painel: a página com um cartão para cada página.
+    """
     resultado = []
     for secao in CFG["secoes"]:
         itens = [i for i in secao["itens"] if mostrar_rascunhos() or not i.get("rascunho")]
+        if itens and secao.get("grupos"):
+            itens.insert(0, {"titulo": "Todas as páginas", "icone": "🗂️", "slug": PAINEL, "painel": True})
         if itens:
             resultado.append({**secao, "itens": itens})
     return resultado
@@ -107,6 +118,13 @@ def inicializar_estado(secoes: list[dict]) -> None:
         st.session_state["r_item"] = atual["itens"][0]["slug"]
 
 
+def itens_do_menu(secao: dict, atual: dict) -> list[dict]:
+    """Páginas do menu lateral. Em seção com grupos: o painel e as páginas do grupo aberto."""
+    if not secao.get("grupos"):
+        return secao["itens"]
+    return [i for i in secao["itens"] if i.get("painel") or i.get("grupo") == atual.get("grupo")]
+
+
 def lista_plana(secoes: list[dict]) -> list[tuple[dict, dict]]:
     return [(s, i) for s in secoes for i in s["itens"]]
 
@@ -131,6 +149,8 @@ def buscar(secoes: list[dict], termo: str) -> list[dict]:
     alvo = dobrar(termo.strip())
     achados = []
     for secao, item in lista_plana(secoes):
+        if item.get("painel"):
+            continue
         corpo = texto_do_item(item)
         no_titulo = alvo in dobrar(item["titulo"])
         pos = dobrar(corpo).find(alvo)
@@ -170,8 +190,32 @@ def renderizar_markdown(texto: str, pasta: Path) -> None:
         st.markdown(resto)
 
 
+def mostrar_painel(secao: dict) -> None:
+    """Página de entrada das seções com grupos: um cartão para cada página."""
+    st.title(rotulo(secao))
+    st.caption("Escolha uma página. Para procurar por palavra, use a busca do menu.")
+    for grupo in secao["grupos"]:
+        paginas = [i for i in secao["itens"] if i.get("grupo") == grupo["nome"]]
+        if not paginas:
+            continue
+        st.subheader(rotulo(grupo))
+        for ini in range(0, len(paginas), 3):
+            for coluna, item in zip(st.columns(3), paginas[ini : ini + 3]):
+                with coluna.container(border=True, height="stretch"):
+                    st.button(
+                        rotulo(item), key=f"card_{item['slug']}", on_click=ir,
+                        args=(secao["slug"], item["slug"]), width="stretch",
+                    )
+                    if item.get("resumo"):
+                        st.caption(item["resumo"])
+
+
 def mostrar_pagina(secao: dict, item: dict, plana: list[tuple[dict, dict]]) -> None:
-    st.caption(f"{secao.get('icone', '')} {secao['nome']}  ›  {item['titulo']}")
+    trilha = [rotulo(secao), rotulo(item)]
+    if secao.get("grupos"):
+        st.button(f"← Todas as páginas de {secao['nome']}", key="voltar", type="tertiary", on_click=ir, args=(secao["slug"], PAINEL))
+        trilha[1:1] = [rotulo(g) for g in secao["grupos"] if g["nome"] == item.get("grupo")]
+    st.caption("  ›  ".join(trilha))
     st.title(item["titulo"])
     if item.get("rascunho"):
         st.warning("Rascunho: esta página ainda não está pronta e não aparece para quem não usa o modo rascunho.")
@@ -222,7 +266,7 @@ def mostrar_busca(achados: list[dict], termo: str) -> None:
         st.info("Nada encontrado. Tente uma palavra mais curta ou sem acento.")
     for n, a in enumerate(achados):
         with st.container(border=True):
-            st.markdown(f"**{a['item']['titulo']}**  \n{a['secao'].get('icone', '')} {a['secao']['nome']}")
+            st.markdown(f"**{rotulo(a['item'])}**  \n{rotulo(a['secao'])}")
             if a["trecho"]:
                 st.caption(a["trecho"])
             st.button("Abrir página", key=f"res_{n}", on_click=ir, args=(a["secao"]["slug"], a["item"]["slug"]))
@@ -246,16 +290,18 @@ def main() -> None:
             [s["slug"] for s in secoes],
             key="r_secao",
             on_change=limpar_busca,
-            format_func=lambda sl: next(f"{s.get('icone', '')} {s['nome']}" for s in secoes if s["slug"] == sl),
+            format_func=lambda sl: next(rotulo(s) for s in secoes if s["slug"] == sl),
         )
         secao = next(s for s in secoes if s["slug"] == st.session_state["r_secao"])
-        st.radio(
-            "Páginas",
-            [i["slug"] for i in secao["itens"]],
-            key="r_item",
-            on_change=limpar_busca,
-            format_func=lambda sl: next(i["titulo"] for i in secao["itens"] if i["slug"] == sl),
-        )
+        item = next(i for i in secao["itens"] if i["slug"] == st.session_state["r_item"])
+        if not item.get("painel"):  # no painel, os cartões já são o menu
+            st.radio(
+                "Páginas",
+                [i["slug"] for i in itens_do_menu(secao, item)],
+                key="r_item",
+                on_change=limpar_busca,
+                format_func=lambda sl: next(rotulo(i) for i in secao["itens"] if i["slug"] == sl),
+            )
         if CFG.get("rodape"):
             st.divider()
             st.caption(CFG["rodape"])
@@ -264,10 +310,12 @@ def main() -> None:
         mostrar_busca(buscar(secoes, termo), termo.strip())
         return
 
-    item = next(i for i in secao["itens"] if i["slug"] == st.session_state["r_item"])
     st.query_params["s"] = secao["slug"]
     st.query_params["i"] = item["slug"]
-    mostrar_pagina(secao, item, lista_plana(secoes))
+    if item.get("painel"):
+        mostrar_painel(secao)
+    else:
+        mostrar_pagina(secao, item, lista_plana(secoes))
 
 
 main()

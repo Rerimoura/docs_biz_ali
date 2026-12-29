@@ -4,6 +4,7 @@ Esta é a central com os manuais e rotinas da área de dados. Tudo fica num luga
 
 - **Menu:** escolha a seção (Infraestrutura, Estudos, Usuários e licenças, Férias Rerisson).
 - **Páginas:** logo abaixo do menu aparecem as páginas daquela seção.
+- **Infraestrutura:** abre com um cartão para cada página, separados por assunto. Clique no cartão para abrir. Para voltar aos cartões, use **Todas as páginas**.
 - **Busca:** a caixa no topo procura em todas as páginas, sem diferenciar maiúsculas e acentos.
 - **Anterior e próximo:** os botões no fim de cada página seguem a ordem do menu.
 

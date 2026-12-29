@@ -28,15 +28,18 @@ tests/          testes de comportamento do app
 
 ```yaml
 - titulo: Gateway
+  icone: 🔄
   arquivo: power-bi/gateway.md
   atualizado: "05/01/2027"
 ```
 
 3. Rode `python validar.py`. Ele avisa de arquivo faltando, item repetido e imagem quebrada.
 
-4. Atualize a lista `PUBLICADAS` em `tests/test_app.py` e rode `python tests/test_app.py`.
+4. Atualize a lista `PUBLICADAS` (ou `GRUPOS`, se a página for de Infraestrutura) em `tests/test_app.py` e rode `python tests/test_app.py`.
 
 Uma seção nova é um bloco novo em `secoes`, com `nome`, `icone` e `itens`.
+
+A seção Infraestrutura tem `grupos` e abre numa página de cartões. Nela, cada item também precisa de `grupo` (o nome de um dos grupos) e `resumo` (a frase do cartão).
 
 ## Imagens, links e arquivos
 

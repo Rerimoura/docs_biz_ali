@@ -2,12 +2,18 @@
 # Cada seção é um menu; cada item é um submenu (uma página).
 # Campos de um item:
 #   titulo      (obrigatório) nome no submenu
+#   icone       emoji mostrado antes do nome
+#   grupo       nome de um dos `grupos` da seção (obrigatório se a seção tiver grupos)
+#   resumo      frase curta mostrada no cartão da página, nas seções com grupos
 #   arquivo     página em Markdown, caminho dentro de conteudo/
 #   descricao   texto curto exibido no topo da página
 #   link        URL externa (aparece como botão); use link_texto para o rótulo do botão
 #   downloads   lista de arquivos da pasta arquivos/ (titulo, arquivo, descricao)
 #   atualizado  data exibida no rodapé da página, como texto
 #   rascunho    true = só aparece com ?rascunho=1 no endereço do app
+# Seção com muitas páginas: use `grupos` (nome e icone). Ela passa a abrir numa página com
+# cartões, e o menu lateral mostra só as páginas do grupo aberto. Mantenha os itens de um
+# mesmo grupo juntos, porque os botões anterior e próximo seguem a ordem da lista.
 
 titulo: Central de Documentação de Dados
 subtitulo: Rede Biz · manuais e rotinas de dados
@@ -19,59 +25,122 @@ secoes:
     icone: 🏠
     itens:
       - titulo: Bem-vinda
+        icone: 👋
         arquivo: inicio.md
         atualizado: "27/12/2026"
 
   - nome: Infraestrutura
     icone: 🗺️
+    grupos:
+      - nome: Comece por aqui
+        icone: 🧭
+      - nome: Power BI
+        icone: 📊
+      - nome: Relatórios
+        icone: 📈
+      - nome: Automações e arquivos
+        icone: ⚙️
+      - nome: Links e apps
+        icone: 🌐
     itens:
       - titulo: Fluxos e acessos
+        icone: 🔀
+        grupo: Comece por aqui
+        resumo: De onde vêm os dados, por onde passam e como pedir cada acesso
         arquivo: infraestrutura/fluxos-e-acessos.md
         atualizado: "29/12/2026"
+      - titulo: Programas necessários
+        icone: 💾
+        grupo: Comece por aqui
+        resumo: O que instalar no computador e onde baixar
+        arquivo: infraestrutura/programas-necessarios.md
+        atualizado: "29/12/2026"
       - titulo: Power BI e gateway
+        icone: 🔄
+        grupo: Power BI
+        resumo: Horários das atualizações, workspaces e o que fazer se falhar
         arquivo: infraestrutura/power-bi.md
         atualizado: "29/12/2026"
       - titulo: "Power BI: limites e cuidados"
+        icone: 🚦
+        grupo: Power BI
+        resumo: Regras da Microsoft, aviso de falha e cuidados com o gateway
         arquivo: infraestrutura/power-bi-limites.md
         atualizado: "29/12/2026"
       - titulo: "Power BI: passo a passo"
+        icone: 👣
+        grupo: Power BI
+        resumo: Conectar ao banco, trazer uma planilha e juntar tabelas
         arquivo: infraestrutura/power-bi-passo-a-passo.md
         atualizado: "29/12/2026"
+      - titulo: BIZ Comercial Gerencial
+        icone: 🏪
+        grupo: Relatórios
+        resumo: Origem dos dados, medidas e páginas do relatório da Biz
+        arquivo: infraestrutura/biz-comercial-gerencial.md
+        atualizado: "29/12/2026"
+        downloads:
+          - titulo: "Anexo: medidas do BIZ Comercial Gerencial (Word)"
+            arquivo: biz-comercial-gerencial-medidas.docx
+            descricao: Fórmula de cada uma das 374 medidas, com o formato e uma explicação das funções usadas
+      - titulo: Aliança Comercial
+        icone: 🤝
+        grupo: Relatórios
+        resumo: Origem dos dados, medidas e páginas do relatório da Aliança
+        arquivo: infraestrutura/alianca-comercial.md
+        atualizado: "29/12/2026"
+        downloads:
+          - titulo: "Anexo: medidas do Aliança Comercial (Word)"
+            arquivo: alianca-comercial-medidas.docx
+            descricao: Fórmula de cada uma das 83 medidas, com o formato e uma explicação das funções usadas
+      - titulo: Resultado grupo - NFs (Mongo)
+        icone: 🧾
+        grupo: Relatórios
+        resumo: Notas fiscais do grupo, carga no Airflow e o que fazer se falhar
+        arquivo: infraestrutura/resultado-grupo-nfs.md
+        atualizado: "29/12/2026"
       - titulo: Power Automate
+        icone: ⚡
+        grupo: Automações e arquivos
+        resumo: Fluxos ligados, assinaturas do Power BI e o que fazer se um fluxo falhar
         arquivo: infraestrutura/power-automate.md
         atualizado: "29/12/2026"
-      - titulo: Linktree e links curtos
-        arquivo: infraestrutura/linktree.md
-        atualizado: "29/12/2026"
-      - titulo: Apps Streamlit
-        arquivo: infraestrutura/apps-streamlit.md
-        atualizado: "29/12/2026"
-      - titulo: Figma
-        arquivo: infraestrutura/figma.md
-        atualizado: "29/12/2026"
-      - titulo: Programas necessários
-        arquivo: infraestrutura/programas-necessarios.md
-        atualizado: "29/12/2026"
       - titulo: Tarefas agendadas
+        icone: ⏰
+        grupo: Automações e arquivos
+        resumo: Scripts que rodam sozinhos, com máquina e horário
         arquivo: infraestrutura/tarefas-agendadas.md
         atualizado: "29/12/2026"
       - titulo: Arquivos auxiliares
+        icone: 📁
+        grupo: Automações e arquivos
+        resumo: Planilhas usadas pelos relatórios e como atualizar cada uma
         arquivo: infraestrutura/arquivos-auxiliares.md
         atualizado: "29/12/2026"
-      - titulo: BIZ Comercial Gerencial
-        arquivo: infraestrutura/biz-comercial-gerencial.md
+      - titulo: Linktree e links curtos
+        icone: 🔗
+        grupo: Links e apps
+        resumo: Botões do Linktree, links do Tiny e para onde cada um leva
+        arquivo: infraestrutura/linktree.md
         atualizado: "29/12/2026"
-      - titulo: Aliança Comercial
-        arquivo: infraestrutura/alianca-comercial.md
-        atualizado: "28/12/2026"
-      - titulo: Resultado grupo - NFs (Mongo)
-        arquivo: infraestrutura/resultado-grupo-nfs.md
+      - titulo: Apps Streamlit
+        icone: 🚀
+        grupo: Links e apps
+        resumo: Simuladores, consultas e conversores que abrem no navegador
+        arquivo: infraestrutura/apps-streamlit.md
+        atualizado: "29/12/2026"
+      - titulo: Figma
+        icone: 🎨
+        grupo: Links e apps
+        resumo: Projetos e telas no Figma
+        arquivo: infraestrutura/figma.md
         atualizado: "29/12/2026"
 
   - nome: Estudos
     icone: 📖
     itens:
       - titulo: Sites para estudar
+        icone: 🎓
         arquivo: estudos/microsoft-learn.md
         atualizado: "29/12/2026"
 
@@ -79,9 +148,11 @@ secoes:
     icone: 👥
     itens:
       - titulo: Licenças e auditoria de acessos
+        icone: 🔑
         arquivo: usuarios/licencas-e-auditoria.md
         atualizado: "29/12/2026"
       - titulo: Lista de usuários
+        icone: 📋
         arquivo: usuarios/lista-de-usuarios.md
         atualizado: "29/12/2026"
 
@@ -89,8 +160,10 @@ secoes:
     icone: 🌴
     itens:
       - titulo: Máquinas virtuais
+        icone: 🖥️
         arquivo: ferias/maquinas-virtuais.md
         atualizado: "29/12/2026"
       - titulo: "Scripts: salvar_anexos, imprimir e rodar_tudo"
+        icone: 📜
         arquivo: ferias/scripts-notebook.md
         atualizado: "28/12/2026"

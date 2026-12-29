@@ -14,7 +14,7 @@ Se um fluxo desta página não aparecer na guia, peça o compartilhamento ao tim
 
 | Tipo | O que inicia o fluxo | Ligados |
 | --- | --- | --- |
-| Formulário | Alguém envia uma resposta no Forms | 20 |
+| Formulário | Alguém envia uma resposta no Forms | 18 |
 | Manual | Alguém clica em **Executar** | 7 |
 | E-mail | Chega um e-mail na caixa da conta | 10 |
 
@@ -26,7 +26,6 @@ Todos começam por um formulário. A maioria deles está no Linktree da Biz: vej
 | --- | --- |
 | Cadastro Clientes Biz | Consulta os dados, registra em planilha e envia por e-mail |
 | Consulta cadastro clientes | Consulta o cadastro e responde por e-mail |
-| Consulta clientes Registros | Registra o pedido em planilha e envia por e-mail |
 | Alteração de Dados clientes v2 | Consulta o cliente e envia o pedido de alteração por e-mail |
 | Retirada de clientes v2 | Consulta o cliente e envia o pedido de retirada por e-mail |
 | Aumento limite Reppos | Envia por e-mail o pedido de aumento de limite |
@@ -46,7 +45,6 @@ Todos começam por um formulário.
 | Relatório Visitas PDF | Gera o PDF da visita e envia por e-mail |
 | Atualização roteiro Supervisores v2 | Registra o roteiro em planilha e envia por e-mail |
 | Atualização Roteiro Gerentes v2 | Envia o roteiro por e-mail |
-| Liberar clientes fora de Rota v2 | Envia por e-mail o pedido de clientes fora da rota |
 
 ### Rotinas internas
 

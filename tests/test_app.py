@@ -14,23 +14,34 @@ sys.stdout.reconfigure(encoding="utf-8")
 RAIZ = Path(__file__).resolve().parent.parent
 ok = True
 
-PUBLICADAS = {
-    "infraestrutura": {
+GRUPOS = {  # Infraestrutura: grupo -> {título: endereço}
+    "🧭 Comece por aqui": {
         "Fluxos e acessos": "fluxos-e-acessos",
+        "Programas necessários": "programas-necessarios",
+    },
+    "📊 Power BI": {
         "Power BI e gateway": "power-bi-e-gateway",
         "Power BI: limites e cuidados": "power-bi-limites-e-cuidados",
         "Power BI: passo a passo": "power-bi-passo-a-passo",
-        "Power Automate": "power-automate",
-        "Linktree e links curtos": "linktree-e-links-curtos",
-        "Apps Streamlit": "apps-streamlit",
-        "Figma": "figma",
-        "Programas necessários": "programas-necessarios",
-        "Tarefas agendadas": "tarefas-agendadas",
-        "Arquivos auxiliares": "arquivos-auxiliares",
+    },
+    "📈 Relatórios": {
         "BIZ Comercial Gerencial": "biz-comercial-gerencial",
         "Aliança Comercial": "alianca-comercial",
         "Resultado grupo - NFs (Mongo)": "resultado-grupo-nfs-mongo",
     },
+    "⚙️ Automações e arquivos": {
+        "Power Automate": "power-automate",
+        "Tarefas agendadas": "tarefas-agendadas",
+        "Arquivos auxiliares": "arquivos-auxiliares",
+    },
+    "🌐 Links e apps": {
+        "Linktree e links curtos": "linktree-e-links-curtos",
+        "Apps Streamlit": "apps-streamlit",
+        "Figma": "figma",
+    },
+}
+
+PUBLICADAS = {  # seções sem grupos
     "estudos": {"Sites para estudar": "sites-para-estudar"},
     "usuarios-e-licencas": {
         "Licenças e auditoria de acessos": "licencas-e-auditoria-de-acessos",
@@ -105,11 +116,43 @@ check("menu publicado", menu == ["🏠 Início", "🗺️ Infraestrutura", "📖
 for secao, paginas in PUBLICADAS.items():
     at.radio(key="r_secao").set_value(secao).run()
     opcoes = at.radio(key="r_item").options
-    check(f"{secao} mostra as páginas publicadas", opcoes == list(paginas), opcoes)
+    check(f"{secao} mostra as páginas publicadas, com ícone", [o.split(" ", 1)[-1] for o in opcoes] == list(paginas), opcoes)
     for titulo, slug in paginas.items():
         at.radio(key="r_item").set_value(slug).run()
         check(f"{titulo} abre sem aviso nem erro",
               at.title[0].value == titulo and not at.warning and not at.error and not at.exception, at.title[0].value)
+
+for pagina in ("biz-comercial-gerencial", "alianca-comercial"):
+    at = novo(qp={"s": "infraestrutura", "i": pagina})
+    check(f"anexo das medidas disponível: {pagina}", len(at.get("download_button")) == 1 and not at.error)
+at.radio(key="r_secao").set_value("inicio").run()
+at.radio(key="r_secao").set_value("infraestrutura").run()
+cartoes = [b.key for b in at.button if b.key and b.key.startswith("card_")]
+check("Infraestrutura abre no painel", at.title[0].value == "🗺️ Infraestrutura" and not at.exception, at.title[0].value)
+check("painel mostra os grupos", [s.value for s in at.subheader] == list(GRUPOS), [s.value for s in at.subheader])
+check("painel tem um cartão por página", cartoes == [f"card_{s}" for g in GRUPOS.values() for s in g.values()], len(cartoes))
+check("no painel, o menu lateral não repete as páginas", [r.key for r in at.radio] == ["r_secao"])
+for grupo, paginas in GRUPOS.items():
+    for n, (titulo, slug) in enumerate(paginas.items()):
+        if n == 0:
+            at.button(key=f"card_{slug}").click().run()
+            opcoes = [o.split(" ", 1)[-1] for o in at.radio(key="r_item").options]
+            check(f"{grupo}: menu lateral só com o grupo", opcoes == ["Todas as páginas", *paginas], opcoes)
+        else:
+            at.radio(key="r_item").set_value(slug).run()
+        check(f"{titulo} abre sem aviso nem erro",
+              at.title[0].value == titulo and not at.warning and not at.error and not at.exception, at.title[0].value)
+    at.button(key="voltar").click().run()
+    check(f"{grupo}: volta ao painel", at.title[0].value == "🗺️ Infraestrutura", at.title[0].value)
+at.button(key="card_power-bi-e-gateway").click().run()
+at.radio(key="r_item").set_value("todas-as-paginas").run()
+check("menu lateral volta ao painel", at.title[0].value == "🗺️ Infraestrutura")
+at.button(key="card_programas-necessarios").click().run()
+at.button(key="prox").click().run()
+check("próximo passa para o grupo seguinte",
+      at.title[0].value == "Power BI e gateway" and at.radio(key="r_item").value == "power-bi-e-gateway", at.title[0].value)
+at.text_input(key="busca").set_value("todas as paginas").run()
+check("busca não lista o painel", not any("Todas as páginas**" in m.value for m in at.markdown))
 at.text_input(key="busca").set_value("salvar_anexos").run()
 check("busca acha os scripts das férias", any("rodar_tudo" in m.value for m in at.markdown))
 at = novo(qp={"rascunho": "1"})
