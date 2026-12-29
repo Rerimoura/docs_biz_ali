@@ -14,13 +14,13 @@ Se um fluxo desta página não aparecer na guia, peça o compartilhamento ao tim
 
 | Tipo | O que inicia o fluxo | Ligados |
 | --- | --- | --- |
-| Formulário | Alguém envia uma resposta no Forms | 17 |
+| Formulário | Alguém envia uma resposta no Forms | 21 |
 | Manual | Alguém clica em **Executar** | 8 |
 | E-mail | Chega um e-mail na caixa da conta | 6 |
 
 ### Clientes e financeiro
 
-Todos começam por um formulário.
+Todos começam por um formulário. A maioria deles está no Linktree da Biz: veja **Linktree e links curtos**.
 
 | Fluxo | O que faz |
 | --- | --- |
@@ -30,8 +30,10 @@ Todos começam por um formulário.
 | Alteração de Dados clientes v2 | Consulta o cliente e envia o pedido de alteração por e-mail |
 | Retirada de clientes v2 | Consulta o cliente e envia o pedido de retirada por e-mail |
 | Aumento limite Reppos | Envia por e-mail o pedido de aumento de limite |
+| Aumento limite Loja Mondelez | Envia por e-mail o pedido de aumento de limite e cria um chat |
 | Segunda via boleto BIZ v2 | Envia por e-mail o pedido de segunda via do boleto |
 | Segunda via NF BIZ v2 | Envia por e-mail o pedido de segunda via da nota fiscal |
+| Segunda via XML BIZ v2 | Envia por e-mail o pedido de segunda via do XML |
 
 ### Pedidos, visitas e roteiros
 
@@ -45,6 +47,7 @@ Todos começam por um formulário.
 | Relatório Visitas PDF | Gera o PDF da visita e envia por e-mail |
 | Atualização roteiro Supervisores v2 | Registra o roteiro em planilha e envia por e-mail |
 | Atualização Roteiro Gerentes v2 | Envia o roteiro por e-mail |
+| Liberar clientes fora de Rota v2 | Envia por e-mail o pedido de clientes fora da rota |
 
 ### Rotinas internas
 
@@ -54,6 +57,7 @@ Todos começam por um formulário.
 | --- | --- |
 | RESERVA HOTÉIS | Registra o pedido de reserva em planilha e envia por e-mail |
 | Banco curriculos entrevistas | Salva o currículo, registra em planilha e envia por e-mail |
+| Solicitacao material rayovac – 2 | Registra o pedido de material em planilha e envia por e-mail |
 | cria tarefa com anexo | Cria uma tarefa no Planner |
 
 ### Envio dos relatórios do BI
@@ -71,6 +75,34 @@ Todos começam por um formulário.
 | Atualização BI Biz Televendas - Manual | Manual | Envia um e-mail |
 | Clube Nivea Televendas - Manual | Manual | Envia um e-mail |
 
+### Assinaturas do Power BI
+
+Vários fluxos de envio de relatórios começam com o e-mail de uma assinatura do Power BI. Se a assinatura estiver desativada, o e-mail não chega e o fluxo não roda.
+
+Para ver quais estão ativas:
+
+1. Abra o [Power BI](https://app.powerbi.com/) e clique na engrenagem, no alto à direita.
+2. Abra as configurações e clique em **Notificações**.
+3. Na guia **Assinaturas do Power BI**, veja a coluna **Status**: **Ativado** ou **Desativado**. Role até o fim da lista.
+
+![Guia Assinaturas do Power BI, em Notificações](../imagens/power-bi-assinaturas.png)
+
+- **Quem vê o quê:** cada pessoa vê as próprias assinaturas. Para ver e editar as de outra pessoa, é preciso ser administrador do workspace. Se faltar alguma na lista, peça o acesso ao time de dados.
+- **Data de término:** por padrão, a assinatura vence um ano depois de criada. Quando vence, ela para até ser reativada.
+- **Remetente do e-mail:** o Power BI está mudando o remetente para o proprietário da assinatura. Se um fluxo que começa por e-mail parar de rodar, confira se o campo **De** do gatilho ainda corresponde ao remetente do e-mail recebido.
+
+**Modelo semântico das assinaturas**
+
+A maior parte das assinaturas é de relatórios ligados ao modelo semântico **BIZ Comercial Excelência**: Biz Hypera, Biz BIC v2, Biz Cargill, PEX, Biz Nivea, MAX, SOU+BIC, Biz TOP Nivea Q4 e o próprio BIZ Comercial Excelência.
+
+![Relatórios ligados ao modelo BIZ Comercial Excelência](../imagens/power-bi-dependencias-excelencia.png)
+
+Se esse modelo não atualizar, os e-mails dessas assinaturas podem sair com dados antigos. Quando vários relatórios chegarem desatualizados no mesmo dia, confira primeiro a atualização dele no Power BI.
+
+As assinaturas **Aliança resumo** e **Biz Resumo** são do relatório BIZ + ALIANÇA, que tem um modelo próprio, com o mesmo nome.
+
+Os horários de atualização de cada modelo estão na página **Power BI e gateway**. Os relatórios dos outros modelos estão em **Linktree e links curtos**.
+
 ### Envio de links e mensagens
 
 São manuais e enviam um e-mail: **Envio LinkTree Sigma**, **Envio LinkTree Colgate**, **Envio LinkTree Unilever** e **Envio Mensagens Personalizadas**.
@@ -81,7 +113,7 @@ Siga esta ordem:
 
 1. **Veja se o fluxo está ligado.** Abra o fluxo e confira o status.
 2. **Procure a execução.** No **Histórico de execuções de 28 dias**, ache a data e a hora em que a pessoa enviou o formulário.
-3. **Se não houver execução,** confira se o formulário ainda aceita respostas e se a conexão do Forms ou do Outlook expirou. Se expirou, entre de novo na conexão.
+3. **Se não houver execução,** confira se o formulário ainda aceita respostas e se a conexão do Forms ou do Outlook expirou. Se expirou, entre de novo na conexão. Nos fluxos que começam por e-mail, confira também se a assinatura do Power BI está ativa.
 4. **Se houver falha,** abra a execução, ache a ação em vermelho e leia a mensagem.
 5. **Corrija a causa** e clique em **Reenviar** na execução que falhou.
 6. **Confirme** que o e-mail chegou e avise quem pediu.
@@ -91,10 +123,10 @@ Siga esta ordem:
 | Tabela não encontrada | A tabela do Excel foi renomeada ou apagada | Voltar o nome da tabela ou escolher de novo na ação |
 | Coluna não encontrada | O cabeçalho da planilha mudou | Voltar o nome da coluna |
 | Arquivo não encontrado | O arquivo foi apagado, renomeado ou movido | Restaurar o arquivo ou escolher de novo na ação |
-| Nenhuma execução | Fluxo desligado ou conexão expirada | Ligar o fluxo ou entrar de novo na conexão |
+| Nenhuma execução | Fluxo desligado, conexão expirada ou assinatura do Power BI desativada | Ligar o fluxo, entrar de novo na conexão ou reativar a assinatura |
 
 > Reenviar repete tudo o que o fluxo faz, inclusive e-mails e linhas na planilha. Antes, confira se a parte que funcionou não vai ficar em duplicidade.
 
 ### Fluxos desligados
 
-Há 53 fluxos desligados, entre versões antigas, testes e campanhas encerradas. Não ligue um deles sem falar com o time de dados: ele pode enviar e-mails para listas antigas.
+Há 49 fluxos desligados, entre versões antigas, testes e campanhas encerradas. Não ligue um deles sem falar com o time de dados: ele pode enviar e-mails para listas antigas.

@@ -24,7 +24,8 @@ O **gateway** é o ponto mais sensível: todos os relatórios publicados que usa
 | Neon | Banco na nuvem que alimenta os apps | Conta do serviço |
 | Power BI, Power Automate, Forms e OneNote | Relatórios, fluxos, formulários e anotações | Conta Microsoft da empresa. Veja **Usuários e licenças** |
 | [Apps Streamlit](https://aplicativosbiz.streamlit.app/) | Portal, Biz Net e Gerador de Rotas | Os apps são publicados a partir do GitHub |
-| Linktree da Biz | Links usados pela equipe | Conta da Biz |
+| [Linktree da Biz](https://linktr.ee/bizdistribuidora) | Links usados pela equipe. Veja **Linktree e links curtos** | Conta da Biz |
+| Tiny (tiny.cc) | Links curtos e contagem de cliques | Conta do serviço |
 | Pasta Y: | Arquivos auxiliares dos relatórios | Conta de rede da empresa |
 | Máquinas virtuais | Scripts, painéis e Airflow | Um usuário em cada máquina. Veja **Máquinas virtuais** |
 

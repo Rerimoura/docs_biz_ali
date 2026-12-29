@@ -40,30 +40,55 @@ Estas pastas são atualizadas por tarefas agendadas da máquina virtual windows1
 
 Os demais arquivos da pasta: frequência a confirmar. A lista completa está na página **Arquivos auxiliares**.
 
-**Atualização dos relatórios no Power BI:** horários de Brasília, conforme a agenda de 27/12/2026. O início pode atrasar alguns minutos.
-
-| Área | Dias | Horários |
-| --- | --- | --- |
-| Aliança - Comercial | Todos os dias | 04:00 |
-| | Segunda a sexta | 08:00 |
-| | Segunda e quinta | 10:00 |
-| Aliança + Biz - Comercial | Todos os dias | 05:00 e 09:00 |
-| Biz - Comercial Gerencial | Todos os dias | 06:00, 10:00, 14:00 e 21:00 |
-| | Segunda a sexta | 07:00, 09:00, 11:00 e 23:00 |
-| Biz - Fornecedores | Todos os dias | 07:00 e 13:30 |
-| Biz - Relatórios | Todos os dias | 05:00, 06:00, 07:00, 09:00, 11:00, 12:00, 13:00, 15:00, 16:00, 17:00 e 19:00 |
-| Biz - Supervisores | Todos os dias | 06:00, 07:30, 08:00, 20:00 e 21:00 |
-| | Segunda a sábado | 04:00 |
-| | Segunda a sexta | 01:00, 01:30, 02:00 e 22:30 |
-| | Sábado | 06:30 |
-| Auditoria de acessos | Segunda e terça | 15:00 |
-| Grupo Aliança - NFs | Todos os dias | 07:30 |
-
-Cada relatório roda só em parte dos horários da sua área. Para ver o horário de um relatório, abra a agenda dele no Power BI.
+**Atualização dos relatórios no Power BI:** a lista por workspace está em "Workspaces e atualizações programadas", abaixo.
 
 **Quem confere:** a Flávia, uma vez por dia, no começo da manhã, pelo histórico de atualização no Power BI.
 
 > Se uma nota mudar depois da carga (status ou vendedor, por exemplo), o banco não é corrigido sozinho. A TI precisa reprocessar. Isso pode explicar diferenças entre o BI e o sistema.
+
+### Workspaces e atualizações programadas
+
+Os relatórios publicados ficam em workspaces (áreas de trabalho). Estes são os que têm atualização programada ativa. Os horários são de Brasília, conforme a agenda de 27/12/2026, e o início pode atrasar alguns minutos.
+
+| Workspace | Modelo semântico | Dias | Horários |
+| --- | --- | --- | --- |
+| Aliança + Biz - Comercial | BIZ + ALIANÇA | Todos os dias | 05:00 e 09:00 |
+| Aliança - Comercial | Aliança Comercial New | Todos os dias | 04:00 |
+| | Aliança Comercial - Dilson | Segunda a sexta | 08:00 |
+| | Aliança Comercial - Patricia Aielo | Segunda e quinta | 10:00 |
+| Auditorias Acessos | Auditoria Acessos | Segunda e terça | 15:00 |
+| Biz - Comercial Gerencial | BIZ Comercial Gerencial | Todos os dias | 06:00, 10:00, 14:00 e 21:00 |
+| | BIZ Televendas Gerencial | Segunda a sexta | 07:00, 09:00, 11:00 e 23:00 |
+| Biz - Fornecedores | BIZ Comercial Excelência | Todos os dias | 07:00 e 13:30 |
+| Biz - Rayovac | BIZ - Rayovac | Todos os dias | 07:00 |
+| Biz - Relatórios | BIZ Comercial Relatórios | Todos os dias | 07:00, 11:00 e 16:00 |
+| | BIZ Comercial Relatórios SIGMA | Todos os dias | 09:00, 13:00 e 17:00 |
+| | BIZ Comercial Relatórios Mondelez | Todos os dias | 06:00 e 12:00 |
+| | Modificacoes arquivos | Todos os dias | 05:00, 07:00, 09:00, 11:00, 13:00, 15:00, 17:00 e 19:00 |
+| Biz - Supervisores | BIZ Sup.Joailson | Segunda a sexta | 01:00 |
+| | BIZ Sup.Elmar | Segunda a sexta | 02:00 |
+| | BIZ Sup.Claudio Felix | Segunda a sábado | 04:00 |
+| | BIZ Sup.Fabricio | Todos os dias | 06:00 |
+| | BIZ Sup.Thiago Pereira | Sábado | 06:30 |
+| | BIZ Sup.Ricardo | Todos os dias | 07:30 |
+| | BIZ Sup.Thiago Fernandes | Todos os dias | 08:00 |
+| | BIZ Sup.Francisco | Todos os dias | 20:00 |
+| | BIZ Sup.Matheus | Todos os dias | 21:00 |
+| | BIZ Sup.Rosenvaldo - Sigma | Segunda a sexta | 22:30 |
+| | BIZ Sup.Wislene | Domingo a quinta | 22:30 |
+| Grupo Aliança - NFs | Resultado grupo - NFs | Todos os dias | 07:30 |
+
+**Sem atualização programada ativa:** Biz - Orçamentos. Os dados só mudam se alguém atualizar à mão.
+
+**Pode ignorar:** Biz - Fornecedores [Cargill], Receita - CNPJs e Lixeira. Eles aparecem na lista do Power BI, mas não fazem parte da rotina.
+
+![Lista de workspaces no Power BI](../imagens/power-bi-workspaces.png)
+
+Para conferir ou mudar um horário:
+
+1. No Power BI, clique em **Workspaces** e abra o workspace.
+2. Passe o mouse no modelo semântico e clique em **Agendar atualização**.
+3. Em **Atualizar**, veja os dias, os horários e o fuso. Se o fuso for UTC, o horário de Brasília é três horas a menos.
 
 ### Como saber se está saudável
 

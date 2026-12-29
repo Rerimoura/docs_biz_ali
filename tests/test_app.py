@@ -20,6 +20,7 @@ PUBLICADAS = {
         "Power BI e gateway": "power-bi-e-gateway",
         "Power BI: passo a passo": "power-bi-passo-a-passo",
         "Power Automate": "power-automate",
+        "Linktree e links curtos": "linktree-e-links-curtos",
         "Apps Streamlit": "apps-streamlit",
         "Figma": "figma",
         "Programas necessários": "programas-necessarios",
