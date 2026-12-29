@@ -18,6 +18,7 @@ PUBLICADAS = {
     "infraestrutura": {
         "Fluxos e acessos": "fluxos-e-acessos",
         "Power BI e gateway": "power-bi-e-gateway",
+        "Power BI: limites e cuidados": "power-bi-limites-e-cuidados",
         "Power BI: passo a passo": "power-bi-passo-a-passo",
         "Power Automate": "power-automate",
         "Linktree e links curtos": "linktree-e-links-curtos",
@@ -30,7 +31,7 @@ PUBLICADAS = {
         "Aliança Comercial": "alianca-comercial",
         "Resultado grupo - NFs (Mongo)": "resultado-grupo-nfs-mongo",
     },
-    "estudos": {"Sites para estudar Power BI": "sites-para-estudar-power-bi"},
+    "estudos": {"Sites para estudar": "sites-para-estudar"},
     "usuarios-e-licencas": {
         "Licenças e auditoria de acessos": "licencas-e-auditoria-de-acessos",
         "Lista de usuários": "lista-de-usuarios",

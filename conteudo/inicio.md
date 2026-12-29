@@ -10,7 +10,7 @@ Esta é a central com os manuais e rotinas da área de dados. Tudo fica num luga
 ### Por onde começar
 
 1. Infraestrutura: como o Power BI é atualizado, o que fazer quando falha e quais tarefas rodam sozinhas.
-2. Estudos: páginas oficiais para aprender Power BI.
+2. Estudos: cursos e páginas oficiais para aprender Power BI e Power Automate.
 3. Usuários e licenças: quem usa o Power BI, com qual licença, e como conferir os acessos.
 4. Férias Rerisson: as máquinas para conferir e os scripts para iniciar durante as férias.
 

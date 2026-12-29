@@ -31,6 +31,9 @@ secoes:
       - titulo: Power BI e gateway
         arquivo: infraestrutura/power-bi.md
         atualizado: "29/12/2026"
+      - titulo: "Power BI: limites e cuidados"
+        arquivo: infraestrutura/power-bi-limites.md
+        atualizado: "29/12/2026"
       - titulo: "Power BI: passo a passo"
         arquivo: infraestrutura/power-bi-passo-a-passo.md
         atualizado: "29/12/2026"
@@ -68,9 +71,9 @@ secoes:
   - nome: Estudos
     icone: 📖
     itens:
-      - titulo: Sites para estudar Power BI
-        arquivo: estudos/power-bi.md
-        atualizado: "27/12/2026"
+      - titulo: Sites para estudar
+        arquivo: estudos/microsoft-learn.md
+        atualizado: "29/12/2026"
 
   - nome: Usuários e licenças
     icone: 👥

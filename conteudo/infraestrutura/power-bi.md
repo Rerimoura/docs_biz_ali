@@ -94,6 +94,8 @@ Para conferir ou mudar um horário:
 
 O histórico de atualização no Power BI não mostra falhas.
 
+Depois de quatro falhas seguidas, o Power BI desliga a agenda do modelo. Os limites e como receber o aviso de falha por e-mail estão em **Power BI: limites e cuidados**.
+
 ### Se falhar
 
 1. Abra o histórico de atualização no Power BI e leia a mensagem de erro.

@@ -14,9 +14,9 @@ Se um fluxo desta página não aparecer na guia, peça o compartilhamento ao tim
 
 | Tipo | O que inicia o fluxo | Ligados |
 | --- | --- | --- |
-| Formulário | Alguém envia uma resposta no Forms | 21 |
-| Manual | Alguém clica em **Executar** | 8 |
-| E-mail | Chega um e-mail na caixa da conta | 6 |
+| Formulário | Alguém envia uma resposta no Forms | 20 |
+| Manual | Alguém clica em **Executar** | 7 |
+| E-mail | Chega um e-mail na caixa da conta | 10 |
 
 ### Clientes e financeiro
 
@@ -30,7 +30,6 @@ Todos começam por um formulário. A maioria deles está no Linktree da Biz: vej
 | Alteração de Dados clientes v2 | Consulta o cliente e envia o pedido de alteração por e-mail |
 | Retirada de clientes v2 | Consulta o cliente e envia o pedido de retirada por e-mail |
 | Aumento limite Reppos | Envia por e-mail o pedido de aumento de limite |
-| Aumento limite Loja Mondelez | Envia por e-mail o pedido de aumento de limite e cria um chat |
 | Segunda via boleto BIZ v2 | Envia por e-mail o pedido de segunda via do boleto |
 | Segunda via NF BIZ v2 | Envia por e-mail o pedido de segunda via da nota fiscal |
 | Segunda via XML BIZ v2 | Envia por e-mail o pedido de segunda via do XML |
@@ -51,13 +50,14 @@ Todos começam por um formulário.
 
 ### Rotinas internas
 
-Todos começam por um formulário.
+Todos começam por um formulário, menos o **Hotel Patos Retorno**, que começa por um e-mail recebido.
 
 | Fluxo | O que faz |
 | --- | --- |
 | RESERVA HOTÉIS | Registra o pedido de reserva em planilha e envia por e-mail |
+| Hotel Patos Retorno | Encaminha o e-mail recebido |
+| Banco curriculos | Salva em uma pasta o currículo enviado |
 | Banco curriculos entrevistas | Salva o currículo, registra em planilha e envia por e-mail |
-| Solicitacao material rayovac – 2 | Registra o pedido de material em planilha e envia por e-mail |
 | cria tarefa com anexo | Cria uma tarefa no Planner |
 
 ### Envio dos relatórios do BI
@@ -69,6 +69,9 @@ Todos começam por um formulário.
 | Atualização BI Biz-Mondelez | E-mail recebido | Encaminha o relatório |
 | Atualização BI Biz-Nivea | E-mail recebido | Encaminha o relatório |
 | TOP Nivea | E-mail recebido | Encaminha o relatório |
+| Atualização BI Biz-Hypera | E-mail recebido | Encaminha o relatório |
+| Atualização BI Biz-Rayovac | E-mail recebido | Encaminha o relatório |
+| Atualização BI Biz - BIC | E-mail recebido | Encaminha o relatório |
 | Atualização Sou mais BIC | E-mail recebido | Encaminha o relatório |
 | Atualização BI Biz - Manual | Manual | Envia um e-mail |
 | Atualização BI Aliança - Manual | Manual | Envia um e-mail |
@@ -103,9 +106,9 @@ As assinaturas **Aliança resumo** e **Biz Resumo** são do relatório BIZ + ALI
 
 Os horários de atualização de cada modelo estão na página **Power BI e gateway**. Os relatórios dos outros modelos estão em **Linktree e links curtos**.
 
-### Envio de links e mensagens
+### Envio de links
 
-São manuais e enviam um e-mail: **Envio LinkTree Sigma**, **Envio LinkTree Colgate**, **Envio LinkTree Unilever** e **Envio Mensagens Personalizadas**.
+São manuais e enviam um e-mail: **Envio LinkTree Sigma**, **Envio LinkTree Colgate** e **Envio LinkTree Mondelez**.
 
 ### Se um fluxo falhar
 
@@ -127,6 +130,19 @@ Siga esta ordem:
 
 > Reenviar repete tudo o que o fluxo faz, inclusive e-mails e linhas na planilha. Antes, confira se a parte que funcionou não vai ficar em duplicidade.
 
+### Quando o Power Automate desliga um fluxo sozinho
+
+| Situação | Prazo |
+| --- | --- |
+| O fluxo falha em todas as execuções | 14 dias |
+| O fluxo não é usado nenhuma vez | 90 dias, com aviso ao dono 30 dias antes |
+
+- A regra dos 90 dias não vale para fluxos de quem tem licença Premium do Power Automate.
+- Os fluxos mais sujeitos a isso são os manuais e os de formulários pouco usados. Uma vez por mês, confira se eles continuam ligados.
+- Se um fluxo foi desligado, abra-o e clique em **Ativar**. Se ele vinha falhando, corrija a causa antes.
+
+Detalhes na página da Microsoft sobre [limites dos fluxos](https://learn.microsoft.com/pt-br/power-automate/limits-and-config).
+
 ### Fluxos desligados
 
-Há 49 fluxos desligados, entre versões antigas, testes e campanhas encerradas. Não ligue um deles sem falar com o time de dados: ele pode enviar e-mails para listas antigas.
+Há três fluxos desligados: **Ajustes sites** e dois que enviam tarefas por e-mail. Os três rodavam em horário programado. Não ligue nenhum sem falar com o time de dados.

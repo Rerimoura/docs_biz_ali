@@ -6,7 +6,7 @@ O [Linktree da Biz](https://linktr.ee/bizdistribuidora) reúne em uma página os
 | --- | --- | --- |
 | 1 | Linktree | Mostra os botões |
 | 2 | Tiny (tiny.cc) | Link curto que leva ao destino e conta os cliques |
-| 3 | Destino | Relatório do Power BI, formulário do Forms ou arquivo do OneDrive |
+| 3 | Destino | Relatório do Power BI, formulário do Forms, arquivo do OneDrive ou conversa no WhatsApp |
 | 4 | Power Automate | Nos formulários, recebe a resposta e envia o e-mail |
 
 Os links de lojas de aplicativos, dos apps Streamlit, do Poliequipes na web e do Instagram vão direto, sem passar pelo Tiny. Por isso, os cliques deles não aparecem lá.
@@ -32,13 +32,22 @@ O formulário só gera e-mail automático se o fluxo estiver ligado.
 | 7 Retirar cliente da base | tiny.cc/retirar-clientes-base | Retirada de clientes v2 | Ligado | 844 |
 | 8 Atualizar cadastro | tiny.cc/atualizacao-cadastro-cl | Alteração de Dados clientes v2 | Ligado | 426 |
 | 10.2 Aumento de limite Reppos | tiny.cc/limite_reppos | Aumento limite Reppos | Ligado | 129 |
-| 10.3 Aumento de limite Loja Mondelez | tiny.cc/limite_loja_mondelez | Aumento limite Loja Mondelez | Ligado | 71 |
 | 11 Clientes fora de rota | tiny.cc/liberar-fora-rota | Liberar clientes fora de Rota v2 | Ligado | 98 |
 | 13 Segunda via de boleto | tiny.cc/segunda-via-boletos | Segunda via boleto BIZ v2 | Ligado | 718 |
 | 14 Segunda via de XML | tiny.cc/segunda-via-xml | Segunda via XML BIZ v2 | Ligado | 153 |
 | 15 Segunda via de nota fiscal | tiny.cc/segunda-via-boletos-n-reg | Segunda via NF BIZ v2 | Ligado | 199 |
 | 22 Consultar produto ativo ou inativo | tiny.cc/consulta_produtos_email | A confirmar | A confirmar | 166 |
-| 24 Material de merchandising Energizer | tiny.cc/solicita-material-rayovac | Solicitacao material rayovac – 2 | Ligado | 188 |
+
+### Botões que abrem o WhatsApp
+
+Estes pedidos são feitos por conversa e não passam pelo Power Automate.
+
+| Botão | Link curto | Quem atende |
+| --- | --- | --- |
+| 10.3 Aumento de limite Loja Mondelez | tiny.cc/limite_loja_mondelez | Administrativo Mondelez |
+| 24 Material de merchandising Energizer | tiny.cc/solicita-material-rayovac | Coordenador de merchandising |
+
+Se o número de quem atende mudar, troque o destino do link curto, como explicado em "Como trocar o destino de um botão".
 
 ### Botões que abrem arquivos
 
@@ -96,9 +105,13 @@ O Tiny também mede links do Power BI que não estão no Linktree e são enviado
 
 Os 197 links do Power BI usam **Publicar na Web**: qualquer pessoa com o link abre o relatório, sem login e sem licença. O Linktree também é uma página pública.
 
+- **Os dados que não aparecem na tela também ficam expostos.** A Microsoft avisa que dá para chegar aos dados do modelo mesmo que o relatório não os mostre. Esconder uma coluna ou página não protege.
 - Antes de publicar um relatório assim, confira se ele não mostra dados de clientes, comissões, limites ou preços internos.
 - Para relatórios internos, use o compartilhamento normal do Power BI, que pede login.
 - Para desativar um link, abra o workspace e vá em **Configurações > Gerenciar códigos de inserção**. Apagar o código desativa o link para todos.
+- O link só funciona enquanto a conta que o criou tiver licença Pro e acesso ao relatório.
+
+Detalhes na página da Microsoft sobre [Publicar na Web](https://learn.microsoft.com/pt-br/power-bi/collaborate-share/service-publish-to-web).
 
 ### Como trocar o destino de um botão
 
