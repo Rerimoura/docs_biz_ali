@@ -9,7 +9,7 @@ Esta página mostra o caminho dos dados, da origem até os relatórios e apps, e
 | Vendas e cadastros | A carga diária leva os dados do Oracle para o banco do BI, até o dia anterior | **Power BI e gateway** |
 | Notas fiscais do grupo | O Airflow, com dbt, leva as notas do MongoDB para o PostgreSQL | **Resultado grupo - NFs (Mongo)** |
 | Prazos dos pedidos | Um script em Python copia os pedidos do Oracle para o PostgreSQL | Seção "Prazos originais dos pedidos", abaixo |
-| Apps Streamlit | Scripts em Python copiam parte do banco do BI para o Neon, na nuvem | **Tarefas agendadas** |
+| Apps Streamlit | Scripts em Python copiam parte do banco do BI para o Neon, na nuvem | **Apps Streamlit** |
 | Formulários | O Power Automate recebe as respostas do Forms e gera e-mails e planilhas | **Power Automate** |
 
 O **gateway** é o ponto mais sensível: todos os relatórios publicados que usam o banco ou a pasta Y: dependem dele.

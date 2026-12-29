@@ -37,6 +37,9 @@ secoes:
       - titulo: Power Automate
         arquivo: infraestrutura/power-automate.md
         atualizado: "29/12/2026"
+      - titulo: Apps Streamlit
+        arquivo: infraestrutura/apps-streamlit.md
+        atualizado: "29/12/2026"
       - titulo: Figma
         arquivo: infraestrutura/figma.md
         atualizado: "29/12/2026"

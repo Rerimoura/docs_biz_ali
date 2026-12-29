@@ -1,6 +1,14 @@
 O **Power Automate** roda os fluxos que recebem formulários, consultam cadastros e enviam relatórios por e-mail. Esta página lista os fluxos ligados e mostra o que fazer quando um deles falha. A lista é de 29/12/2026.
 
-Acesso: [Power Automate](https://make.powerautomate.com/), com a conta Microsoft da empresa. Se um fluxo não aparecer em **Meus fluxos**, veja também a guia **Compartilhado comigo**. Se ainda assim não aparecer, peça o compartilhamento ao time de dados.
+### Como acessar
+
+1. Abra o [Power Automate](https://make.powerautomate.com/) e entre com a conta Microsoft da empresa.
+2. No menu à esquerda, clique em **My flows** (Meus fluxos).
+3. Abra a guia **Shared with me** (Compartilhado comigo). Os fluxos compartilhados com você ficam aí.
+
+![Guia Shared with me, em My flows](../imagens/power-automate-compartilhados.png)
+
+Se um fluxo desta página não aparecer na guia, peça o compartilhamento ao time de dados.
 
 ### Como os fluxos começam
 
